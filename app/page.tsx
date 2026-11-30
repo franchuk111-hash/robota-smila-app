@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 import VacCard from "@/components/VacCard";
+import VacancyDrought from "@/components/VacancyDrought";
 import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
@@ -83,6 +84,7 @@ export default function Home() {
           <div className="grid3" data-nosnippet>
             {latest.map((v) => <VacCard key={v.id} v={v} />)}
           </div>
+          <VacancyDrought active={VACANCIES} source="home" />
 
         </div>
       </section>

@@ -92,6 +92,16 @@ export const getActiveVacancies = (now = Date.now()): Vacancy[] => {
   const duplicates = duplicateVacancyTargets(active);
   return active.filter(v => !duplicates.has(v.id));
 };
+// Below this many listed vacancies the site explains the source outage (product.md, DCZ block).
+export const DROUGHT_THRESHOLD = 10;
+const SEED_IDS = new Set(SEED_VACANCIES.map((v) => v.id));
+export const isSeedVacancy = (v: Vacancy) => SEED_IDS.has(v.id);
+// Newest real vacancies that already left the listing; shown as an archive, never as JobPosting.
+export const getRecentArchivedVacancies = (now = Date.now(), limit = 6): Vacancy[] => {
+  const unlisted = ALL_VACANCIES.filter((v) => !SEED_IDS.has(v.id) && !isListedVacancy(v, now) && Date.parse(v.date) <= now);
+  const duplicates = duplicateVacancyTargets(unlisted);
+  return unlisted.filter((v) => !duplicates.has(v.id)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, limit);
+};
 // Snapshot for existing client utilities; server lists call getActiveVacancies per request.
 export const VACANCIES = getActiveVacancies();
 

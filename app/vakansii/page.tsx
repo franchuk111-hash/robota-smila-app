@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Catalog from "@/components/Catalog";
 import { getActiveVacancies, CATEGORIES } from "@/lib/data";
+import VacancyDrought from "@/components/VacancyDrought";
 import { itemListLd } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -31,6 +32,7 @@ export default async function VakansiiPage({
         categories={CATEGORIES}
         itemList={itemListLd(recent)}
       />
+      <div className="container"><VacancyDrought active={VACANCIES} source="vakansii" /></div>
             </main>
 <Footer />
     </>

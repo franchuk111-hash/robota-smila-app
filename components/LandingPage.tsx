@@ -4,6 +4,7 @@ import Footer from "./Footer";
 import VacCard from "./VacCard";
 import BreadcrumbLd from "./BreadcrumbLd";
 import JsonLd from "./JsonLd";
+import VacancyDrought from "./VacancyDrought";
 import { getActiveVacancies } from "@/lib/data";
 import { LANDING_FAQ, itemListLd, faqLd, type LandingSeo } from "@/lib/seo";
 
@@ -52,6 +53,8 @@ export default function LandingPage({ seo }: { seo: LandingSeo }) {
             <VacCard key={v.id} v={v} />
           ))}
         </div>
+
+        <VacancyDrought active={VACANCIES} source={seo.slug} />
 
         <div className="seo-text">
           <h2>{seo.h1}: поради та деталі</h2>
