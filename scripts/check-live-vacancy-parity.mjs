@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { getActiveVacancies } from '../lib/data.ts';
+import { compareCatalogs } from '../lib/catalog-parity.ts';
 (async () => {
   const response = await fetch('https://robota-smila.com.ua/vakansii', { signal: AbortSignal.timeout(30000) });
   assert.equal(response.status, 200);
@@ -22,9 +23,11 @@ import { getActiveVacancies } from '../lib/data.ts';
     } catch {}
   }
   assert.equal(payloads.length, 1, 'Complete live catalog payload is required');
-  const sort = rows => [...rows].sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  assert.deepEqual(sort(payloads[0]), sort(JSON.parse(JSON.stringify(getActiveVacancies()))), 'Published vacancy facts differ from the release');
-  const result = { checkedAt: new Date().toISOString(), pass: true, sourceSha: process.env.ROBOTA_RELEASE_SHA, activeVacancies: payloads[0].length };
+  // Shared rows must match exactly; only vacancies from data/manual-vacancies.json may be new.
+  const manualIds = JSON.parse(readFileSync('data/manual-vacancies.json', 'utf8')).map(v => v.id);
+  const { added, errors } = compareCatalogs(payloads[0], JSON.parse(JSON.stringify(getActiveVacancies())), manualIds);
+  assert.equal(errors.length, 0, `Published vacancy facts differ from the release: ${errors.join(', ')}`);
+  const result = { checkedAt: new Date().toISOString(), pass: true, sourceSha: process.env.ROBOTA_RELEASE_SHA, activeVacancies: payloads[0].length, added };
   writeFileSync('reports/live-vacancy-parity.json', JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result));
 })().catch(error => { console.error(error); process.exitCode = 1; });
