@@ -1,18 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VACANCIES } from '../lib/data';
+import { ALL_VACANCIES } from '../lib/data';
 import { mentionsBooking, meetsSalaryMinimum } from '../lib/vacancy-facts';
 import { readCatalogFilters, writeCatalogFilters } from '../lib/catalog-filters';
 import { payroll } from '../lib/payroll';
 
 test('salary threshold uses lower bound and excludes negotiated or upper-only offers', () => {
-  const base = VACANCIES[0];
+  const base = ALL_VACANCIES[0];
   for (const [salary, expected] of [[[15000,30000],false], [[20000,25000],true], [[0,30000],false], [[0,0],false]] as const) {
     assert.equal(meetsSalaryMinimum({...base, salary:[...salary]},20000), expected);
   }
 });
 test('booking requires an explicit positive source statement and rejects negation', () => {
-  const base = {...VACANCIES[0],short:'',duties:[],req:[],offer:[]};
+  const base = {...ALL_VACANCIES[0],short:'',duties:[],req:[],offer:[]};
   for (const [text, expected] of [['Можливість бронювання працівників',true],['Наявність бронювання.',true],['Не надаємо бронювання',false],['Можливість бронювання відсутня',false],['Бронювання квитків',false],['Можливість бронювання: ні',false],['Можливість бронювання недоступна',false],['Пропонуємо бронювання квитків',false]] as const) {
     assert.equal(mentionsBooking({...base,offer:[text]}),expected,text);
   }

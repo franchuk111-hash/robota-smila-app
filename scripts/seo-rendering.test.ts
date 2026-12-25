@@ -12,6 +12,10 @@ import ZarplatomirPage from '../app/zarplatomir/page';
 import { canPublishJobPosting, workplace } from '../lib/vacancy-facts';
 import { ALL_VACANCIES, CATEGORIES, getActiveVacancies, salaryFmt } from '../lib/data';
 
+// Fixed days, so results do not depend on when the suite runs.
+const POPULATED = Date.parse('2026-11-25T12:00:00Z');
+const EMPTY = Date.parse('2026-12-25T12:00:00Z'); // 30-day horizon passed for every record
+
 test('Reveal server markup keeps content visible before JavaScript', () => {
   const html = renderToStaticMarkup(createElement(Reveal, { children: 'Visible vacancy' }));
   assert.match(html, /Visible vacancy/);
@@ -25,7 +29,8 @@ function catalogItemList(node: unknown): { '@type'?: string; itemListElement?: u
   return element.type === Catalog ? element.props.itemList : catalogItemList(element.props.children);
 }
 
-test('catalogue receives a bounded default list for reactive client-side schema visibility', async () => {
+test('catalogue receives a bounded default list for reactive client-side schema visibility', async (t) => {
+  t.mock.method(Date, 'now', () => POPULATED);
   for (const filter of [{}, { q: 'водій' }, { cat: 'transport' }, { type: 'SHIFT' }, { exp: '1' }]) {
     const list = catalogItemList(await CatalogPage({ searchParams: Promise.resolve(filter) }));
     assert.equal(list?.['@type'], 'ItemList');
@@ -105,14 +110,14 @@ test('salary tool retains a category link when it has no priced offers', () => {
 import { SearchParamsContext, PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime';
 import VacCard from '../components/VacCard';
 
-function catalogueMarkup(vacancies = getActiveVacancies(), query = '') {
+function catalogueMarkup(vacancies = getActiveVacancies(POPULATED), query = '') {
   return renderToStaticMarkup(createElement(PathnameContext.Provider, { value: '/vakansii' },
     createElement(SearchParamsContext.Provider, { value: new URLSearchParams(query) },
       createElement(Catalog, { vacancies, categories: CATEGORIES, itemList: {} }))));
 }
 
 test('catalogue exposes native links to populated category pages without replacing filters', () => {
-  const vacancies = getActiveVacancies();
+  const vacancies = getActiveVacancies(POPULATED);
   const html = catalogueMarkup(vacancies);
   for (const category of CATEGORIES) {
     if (vacancies.some(v => v.cat === category.slug)) assert.ok(html.includes(`href="/vakansii/${category.slug}"`), category.slug);
@@ -127,14 +132,26 @@ test('catalogue exposes native links to populated category pages without replaci
 });
 
 test('catalogue cards and filters are visible in server HTML before JavaScript', () => {
-  const html = catalogueMarkup(getActiveVacancies().slice(0, 2));
+  const html = catalogueMarkup(getActiveVacancies(POPULATED).slice(0, 2));
   assert.match(html, /<article/);
   assert.doesNotMatch(html, /opacity:\s*0(?:[;" ]|$)|visibility:\s*hidden|display:\s*none/);
 });
 
 test('shared vacancy card remains visible before its scroll animation runs', () => {
   const html = renderToStaticMarkup(createElement(PathnameContext.Provider, { value: '/vakansii/voditel' },
-    createElement(VacCard, { v: getActiveVacancies()[0] })));
+    createElement(VacCard, { v: getActiveVacancies(POPULATED)[0] })));
   assert.match(html, /<article/);
   assert.doesNotMatch(html, /opacity:\s*0(?:[;" ]|$)|visibility:\s*hidden|display:\s*none/);
+});
+
+test('empty catalogue still renders its heading and filters without cards or listed jobs', async (t) => {
+  t.mock.method(Date, 'now', () => EMPTY);
+  assert.equal(getActiveVacancies().length, 0);
+  const list = catalogItemList(await CatalogPage({ searchParams: Promise.resolve({}) }));
+  assert.equal(list?.['@type'], 'ItemList');
+  assert.equal(list?.itemListElement?.length, 0);
+  const html = catalogueMarkup([]);
+  assert.match(html, /<h1[^>]*>Вакансії у Смілі<\/h1>/);
+  assert.match(html, /type="checkbox"/);
+  assert.doesNotMatch(html, /<article|href="\/vakansiya\//);
 });
