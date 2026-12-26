@@ -11,7 +11,7 @@ export type CatSeo = {
 
 export const CATEGORY_SEO: Record<string, CatSeo> = {
   prodavets: {
-    title: "Робота продавцем у Смілі — вакансії касира 2026",
+    title: "Робота продавцем у Смілі: вакансії касира",
     description:
       "Вакансії продавця та касира у Смілі: порівняйте обов’язки, зарплату й графік. Вимоги та умови перевіряйте в конкретному оголошенні.",
     h1: "Робота продавцем і касиром у Смілі",
@@ -132,15 +132,18 @@ export function vacancyNoun(n: number): string {
   return "вакансій";
 }
 
+const KYIV_YEAR = new Intl.DateTimeFormat("en", { timeZone: "Europe/Kyiv", year: "numeric" });
+const kyivYear = (): string => KYIV_YEAR.format(Date.now());
+
 // Заголовок категорійної сторінки з числом і роком. Число в title помітно
 // відображає фактичну кількість пропозицій у добірці.
-export function categoryTitle(h1: string, count: number, year = 2026): string {
+export function categoryTitle(h1: string, count: number, year = kyivYear()): string {
   if (count <= 0) return `${h1} — вакансії ${year}`;
   return `${h1} — ${count} ${vacancyNoun(count)} ${year}`;
 }
 
 // Заголовок лендінга з фактичною кількістю вакансій і роком.
-export function landingTitle(h1: string, count: number, year = 2026): string {
+export function landingTitle(h1: string, count: number, year = kyivYear()): string {
   if (count <= 0) return `${h1} — вакансії ${year}`;
   return `${h1} — ${count} ${vacancyNoun(count)} ${year}`;
 }
@@ -148,7 +151,7 @@ export function landingTitle(h1: string, count: number, year = 2026): string {
 export const LANDINGS: LandingSeo[] = [
   {
     slug: "robota-bez-dosvidu",
-    title: "Робота без досвіду у Смілі — вакансії для початківців 2026",
+    title: "Робота без досвіду у Смілі: вакансії для початківців",
     description:
       "Вакансії без досвіду у Смілі. Добірка пропозицій із прямо зазначеною відсутністю вимог до досвіду; навчання, оплату й графік уточнюйте окремо.",
     h1: "Робота без досвіду у Смілі",
