@@ -14,8 +14,10 @@ const metadata = new Map([
   ['pidrobitok', partTime], ['robota-dlya-studentiv', students], ['terminovi-vakansii', urgent],
 ]);
 
-test('landing indexing and sitemap inclusion follow actual matching active vacancies', () => {
+for (const [state, day] of [['populated', '2026-11-25'], ['empty', '2026-12-25']] as const) test(`landing indexing and sitemap inclusion follow actual matching active vacancies (${state} catalogue)`, (t) => {
+  t.mock.method(Date, 'now', () => Date.parse(`${day}T12:00:00Z`));
   const vacancies = getActiveVacancies();
+  assert.equal(vacancies.length > 0, state === 'populated');
   const paths = new Set(sitemap().map(entry => new URL(entry.url).pathname));
   for (const landing of LANDINGS) {
     const hasJobs = vacancies.some(landing.filter);

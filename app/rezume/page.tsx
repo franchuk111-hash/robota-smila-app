@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import BreadcrumbLd from "@/components/BreadcrumbLd";
 
 export const metadata: Metadata = {
-  title: "Приклад резюме 2026 — як скласти резюме (зразок + поради)",
+  title: "Приклад резюме: як скласти резюме (зразок + поради)",
   description:
     "Готовий приклад резюме з поясненнями, лайфхаки та фішки, як скласти резюме без досвіду. Зразок для роботи у Смілі — структура, помилки, поради.",
   alternates: { canonical: "/rezume" },

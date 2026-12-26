@@ -33,7 +33,9 @@ test('resume example is explicitly fictional and cannot expose usable sample con
   assert.doesNotMatch(html, /123-45-67|Довше — не читають|найвищий показник ввічливості/);
 });
 
- test('sitemap refreshes only edited content and preserves untouched dates', async () => {
+ test('sitemap refreshes only edited content and preserves untouched dates', async (t) => {
+  // Category URLs exist only while the frozen catalogue still has listed vacancies.
+  t.mock.method(Date, 'now', () => Date.parse('2026-11-25T12:00:00Z'));
   const sitemap = (await import('../app/sitemap')).default();
   const get = (path: string) => sitemap.find(p => p.url === `https://robota-smila.com.ua${path}`);
   assert.equal(get('/')?.lastModified, '2026-11-19');
