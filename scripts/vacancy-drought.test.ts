@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { renderToStaticMarkup } from 'react-dom/server';
+import VacancyDrought from '../components/VacancyDrought';
 import { getActiveVacancies, getRecentArchivedVacancies, isSeedVacancy, DROUGHT_THRESHOLD } from '../lib/data';
 import { isListedVacancy } from '../lib/vacancy-lifecycle';
 
@@ -13,6 +15,12 @@ for (const v of archived) {
   assert.equal(isSeedVacancy(v), false);
 }
 assert.equal(new Set(archived.map(v => v.id)).size, archived.length);
+
+// The post-deploy smoke rejects any /go/ link without nofollow.
+const goLinks = renderToStaticMarkup(VacancyDrought({ active: [], source: '/vakansii' })).match(/<a\b[^>]*href="\/go\/[^>]*>/g) ?? [];
+assert.equal(goLinks.length, 1);
+assert.match(goLinks[0], /href="\/go\/telegram-channel\/\?s=vakansii"/);
+assert.match(goLinks[0], /rel="nofollow noopener noreferrer"/);
 
 // Today the catalog is still healthy, so the drought block must stay hidden.
 assert.ok(getActiveVacancies(Date.parse('2026-11-30T12:00:00Z')).length >= DROUGHT_THRESHOLD);

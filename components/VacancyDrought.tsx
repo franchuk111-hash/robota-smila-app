@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DROUGHT_THRESHOLD, dateFmt, getRecentArchivedVacancies, type Vacancy } from "@/lib/data";
-import { OUTBOUND_DESTINATIONS, getOutboundHref } from "@/lib/outbound-links";
+import { OUTBOUND_DESTINATIONS, OUTBOUND_REL, getOutboundHref } from "@/lib/outbound-links";
 
 // Shown while the vacancy source is down (product.md): honest status, next steps, a short archive.
 export default function VacancyDrought({ active, source }: { active: Vacancy[]; source: string }) {
@@ -14,7 +14,7 @@ export default function VacancyDrought({ active, source }: { active: Vacancy[]; 
         і додаємо оголошення, які надсилають роботодавці Сміли.
       </p>
       <p style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <a className="btn tg-apply" href={getOutboundHref(OUTBOUND_DESTINATIONS["telegram-channel"], source)} target="_blank" rel="noopener noreferrer">
+        <a className="btn tg-apply" href={getOutboundHref(OUTBOUND_DESTINATIONS["telegram-channel"], source)} target="_blank" rel={OUTBOUND_REL}>
           Вакансії в Telegram
         </a>
         <Link className="btn ghost" href="/rabotodavtsyam">Розмістити вакансію</Link>
