@@ -88,10 +88,12 @@ export default function CalendarPage() {
           по місяцях. Базовий графік: понеділок–п’ятниця по 8 годин, без автоматичних святкових вихідних і перенесень.
         </p>
 
+        <p className="sub"><Link href="/kalendar/2027">Виробничий календар 2027</Link>: робочі дні в січні та по всіх місяцях.</p>
+
         <section className="cal-summary" aria-labelledby={`robochi-dni-po-misyatsyah-${YEAR}`}>
           <h2 id={`robochi-dni-po-misyatsyah-${YEAR}`}>Робочі дні та години по місяцях {YEAR} року</h2>
           <p id="calendar-basis">Базовий графік: Пн–Пт по 8 годин, без автоматичних святкових вихідних і перенесень. Це не індивідуальна норма підприємства — фактичний графік уточнюйте у роботодавця.</p>
-          <p><a href={`#lystopad-${YEAR}`}>Листопад: {workDaysLabel(november.work)}, {november.hours} год</a>{" · "}<a href={`#hruden-${YEAR}`}>Грудень: {workDaysLabel(december.work)}, {december.hours} год</a>{" · "}<Link href="/kalendar/2027">Виробничий календар 2027</Link></p>
+          <p><a href={`#lystopad-${YEAR}`}>Листопад: {workDaysLabel(november.work)}, {november.hours} год</a>{" · "}<a href={`#hruden-${YEAR}`}>Грудень: {workDaysLabel(december.work)}, {december.hours} год</a></p>
           <table aria-describedby="calendar-basis">
             <caption>Кількість робочих днів, вихідних і годин за графіком 5/2</caption>
             <thead><tr><th scope="col">Місяць</th><th scope="col">Робочі дні</th><th scope="col">Вихідні</th><th scope="col">Години</th></tr></thead>
