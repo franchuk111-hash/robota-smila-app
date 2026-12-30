@@ -38,7 +38,7 @@ test('resume example is explicitly fictional and cannot expose usable sample con
   t.mock.method(Date, 'now', () => Date.parse('2026-11-25T12:00:00Z'));
   const sitemap = (await import('../app/sitemap')).default();
   const get = (path: string) => sitemap.find(p => p.url === `https://robota-smila.com.ua${path}`);
-  assert.equal(get('/')?.lastModified, '2026-12-29');
+  assert.equal(get('/')?.lastModified, '2026-12-30');
   assert.equal(get('/pro-proiekt')?.lastModified, '2026-11-16');
   assert.equal(get('/zarplatomir')?.lastModified, '2026-11-16');
   assert.equal(get('/blog/yak-projty-spivbesidu')?.lastModified, '2026-11-16');
