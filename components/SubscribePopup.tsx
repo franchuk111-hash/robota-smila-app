@@ -118,8 +118,8 @@ export default function SubscribePopup() {
             <div className="popup-emoji">🔔</div>
             <h3 id="subscribe-popup-title">Не проґав нові вакансії Сміли</h3>
             <p>
-              Щодня публікуємо свіжі вакансії міста в Telegram. Підпишись — і будеш
-              першим, хто відгукнеться на найкращі пропозиції.
+              Публікуємо вакансії Сміли в Telegram. Підпишись, щоб бачити нові
+              пропозиції одразу в месенджері.
             </p>
             <SubscriberCount />
             <motion.a
