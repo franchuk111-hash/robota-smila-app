@@ -23,6 +23,14 @@ test('home has a specific title and matching search/social descriptions', () => 
   assert.equal((metadata.twitter as { description: string }).description, HOME_DESCRIPTION);
 });
 
+// The wording is constant, so it has to stay true even when the catalog is empty.
+test('home title and description do not promise fresh vacancies', () => {
+  for (const text of [HOME_TITLE, HOME_DESCRIPTION]) {
+    assert.doesNotMatch(text, /свіж|щодн|—/i);
+  }
+  assert.match(HOME_TITLE, /^Робота у Смілі: вакансії/);
+});
+
 test('home website identity links to its real publisher without duplicate WebSite nodes', () => {
   const schemas = elements(Home()).filter(e => e.type === JsonLd).map(e => e.props.data as Record<string, unknown>);
   const sites = schemas.filter(s => s['@type'] === 'WebSite');

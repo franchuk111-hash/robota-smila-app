@@ -530,7 +530,7 @@ footer.site .soc:hover{background:#1e3350;text-decoration:none}
 .cal-summary caption{text-align:left;color:var(--muted);padding:12px 0}
 .cal-summary th,.cal-summary td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left}
 .cal-summary a:focus-visible{outline:3px solid rgba(59,130,246,.4);outline-offset:3px}
-.cal-month[id],.cal-summary h2[id]{scroll-margin-top:100px}
+.cal-month[id],.cal-summary h2[id],.seo-text h2[id]{scroll-margin-top:100px}
 @media(max-width:520px){.cal-summary{padding:16px}.cal-summary th,.cal-summary td{padding:10px 4px;font-size:12px}.cal-summary h2{font-size:22px}}
 
 /* The masthead and the home feed share the palette of the vacancy board. */

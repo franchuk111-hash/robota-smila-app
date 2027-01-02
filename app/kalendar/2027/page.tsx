@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
@@ -12,6 +13,7 @@ import {
   MONTH_SLUGS,
   MONTH_GENITIVE,
   HOURS_PER_DAY,
+  hoursLabel,
   monthStats,
   yearStats,
   workDaysLabel,
@@ -20,7 +22,9 @@ import {
 const Y = 2027;
 const stats = yearStats(Y);
 const january = monthStats(0, Y);
-const may = monthStats(4, Y);
+const q1 = [0, 1, 2].map((m) => monthStats(m, Y));
+const q1Work = q1.reduce((n, s) => n + s.work, 0);
+const MONTH_LOCATIVE = ["січні", "лютому", "березні", "квітні", "травні", "червні", "липні", "серпні", "вересні", "жовтні", "листопаді", "грудні"];
 const december = monthStats(11, Y);
 const DOW = ["неділя", "понеділок", "вівторок", "середа", "четвер", "пʼятниця", "субота"];
 
@@ -31,8 +35,8 @@ const holidays = Object.entries(HOLIDAYS_2027).map(([iso, name]) => {
 const onWeekend = holidays.filter((h) => h.weekend);
 
 export const metadata: Metadata = {
-  title: `Виробничий календар ${Y}: робочі дні та години по місяцях`,
-  description: `Робочі дні ${Y} за графіком 5/2: за рік ${workDaysLabel(stats.work)} і ${stats.work * HOURS_PER_DAY} год; січень ${workDaysLabel(january.work)}, грудень ${workDaysLabel(december.work)}. Свята ${Y} з днями тижня.`,
+  title: `Робочі дні в січні ${Y} та по місяцях: календар`,
+  description: `У січні ${Y}: ${workDaysLabel(january.work)}, ${hoursLabel(january.hours)}. I квартал: ${workDaysLabel(q1Work)}. За рік: ${workDaysLabel(stats.work)}. Графік 5/2, таблиця по місяцях і свята.`,
   alternates: { canonical: `/kalendar/${Y}` },
   openGraph: {
     title: `Виробничий календар ${Y}: робочі дні та години`,
@@ -88,6 +92,11 @@ export default function Calendar2027Page() {
             Базовий графік: понеділок–пʼятниця по 8 годин, без автоматичних святкових вихідних і перенесень.
           </p>
 
+          <p className="sub">
+            <b>У січні {Y} року {workDaysLabel(january.work)}, {hoursLabel(january.hours)}.</b>{" "}
+            У I кварталі (січень, лютий, березень): {workDaysLabel(q1Work)}, {hoursLabel(q1Work * HOURS_PER_DAY)}.
+          </p>
+
           <section className="cal-summary" aria-labelledby={`robochi-dni-po-misyatsyah-${Y}`}>
             <h2 id={`robochi-dni-po-misyatsyah-${Y}`}>Робочі дні та години по місяцях {Y} року</h2>
             <p id="calendar-basis-2027">Базовий графік: Пн–Пт по 8 годин. Це не індивідуальна норма підприємства, фактичний графік уточнюйте у роботодавця.</p>
@@ -108,9 +117,23 @@ export default function Calendar2027Page() {
             <div className="cal-stat"><b>{stats.work * HOURS_PER_DAY}</b><span>робочих годин за рік</span></div>
           </div>
 
-          <CalendarGrid year={Y} />
+          <CalendarGrid year={Y} anchors={false} />
 
           <div className="seo-text">
+            {MONTH_NAMES.map((name, m) => {
+              const ms = monthStats(m, Y);
+              return (
+                <Fragment key={m}>
+                  <h2 id={`${MONTH_SLUGS[m]}-${Y}`}>{name} {Y}: {workDaysLabel(ms.work)}, {hoursLabel(ms.hours)}</h2>
+                  <p>
+                    У {MONTH_LOCATIVE[m]} {Y} року {workDaysLabel(ms.work)}, {ms.off} вихідних і {hoursLabel(ms.hours)} за графіком 5/2.
+                    {ms.holidays.length > 0 && ` Святкові дати: ${ms.holidays.map((h) => `${h.day} ${MONTH_GENITIVE[m]}`).join(", ")}.`}
+                    {m === 4 && " Усі вони випадають на вихідні. Без воєнного стану стаття 67 КЗпП переносила б вихідні на 3, 4 і 10 травня."}
+                  </p>
+                </Fragment>
+              );
+            })}
+
             <h2 id={`svyata-${Y}`}>Святкові дні {Y} року</h2>
             <ul>
               {holidays.map((h) => (
@@ -120,13 +143,6 @@ export default function Calendar2027Page() {
             <p>
               Перелік взято зі статті 73 КЗпП. {onWeekend.length} дат припадають на суботу або неділю:{" "}
               {onWeekend.map((h) => h.label).join(", ")}.
-            </p>
-
-            <h2 id={`traven-${Y}`}>Травень {Y}: {workDaysLabel(may.work)}, {may.hours} годин</h2>
-            <p>
-              У травні {Y} три святкові дати: 1 травня, 2 травня (Великдень) і 8 травня. Усі вони
-              випадають на вихідні, тому за графіком 5/2 травень має {workDaysLabel(may.work)} незалежно від свят.
-              Без воєнного стану стаття 67 КЗпП переносила б вихідні на 3, 4 і 10 травня.
             </p>
 
             <h2 id={`yak-rahuyemo-${Y}`}>Як ми рахуємо робочі дні та години</h2>

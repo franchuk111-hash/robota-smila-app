@@ -99,6 +99,14 @@ export function monthStats(month: number, year: number = YEAR) {
   return { work, off, holidays, days: work + off, hours: work * HOURS_PER_DAY };
 }
 
+export function hoursLabel(n: number): string {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} година`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} години`;
+  return `${n} годин`;
+}
+
 // Українські відмінки для кількості робочих днів: 21 → «21 робочий день».
 export function workDaysLabel(n: number): string {
   const mod10 = n % 10;

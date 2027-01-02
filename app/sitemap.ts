@@ -14,7 +14,7 @@ const MODIFIED_STATIC_PATHS = new Set(["/blog", "/rezume", "/robota-bez-dosvidu"
 export default function sitemap(): MetadataRoute.Sitemap {
   const VACANCIES = getActiveVacancies();
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${BASE}/`, lastModified: "2026-11-19", changeFrequency: "daily", priority: 1 },
+    { url: `${BASE}/`, lastModified: "2026-12-30", changeFrequency: "daily", priority: 1 },
     { url: `${BASE}/pro-proiekt`, lastModified: "2026-11-16", changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/vakansii`, changeFrequency: "hourly", priority: 0.9 },
     { url: `${BASE}/kompanii`, lastModified: UPDATED, changeFrequency: "weekly", priority: 0.7 },
@@ -23,14 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/rezume`, lastModified: UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/zarplatomir`, lastModified: "2026-11-16", changeFrequency: "weekly", priority: 0.6 },
     { url: `${BASE}/kalendar`, lastModified: "2026-10-22", changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/kalendar/2027`, lastModified: "2026-11-25", changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/kalendar/2027`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/start-kariery`, lastModified: UPDATED, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/robota-bez-dosvidu`, lastModified: UPDATED, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE}/pidrobitok`, lastModified: UPDATED, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE}/robota-dlya-studentiv`, lastModified: UPDATED, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE}/terminovi-vakansii`, lastModified: UPDATED, changeFrequency: "hourly", priority: 0.8 },
     { url: `${BASE}/robota-z-shchodennoyu-oplatoyu`, lastModified: UPDATED, changeFrequency: "daily", priority: 0.8 },
-    { url: `${BASE}/aktsiya`, lastModified: UPDATED, changeFrequency: "weekly", priority: 0.7 },
   ];
   for (const page of staticPages) {
     if (MODIFIED_STATIC_PATHS.has(new URL(page.url).pathname)) page.lastModified = CONTENT_UPDATED;

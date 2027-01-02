@@ -1,12 +1,13 @@
 import { MONTH_NAMES, MONTH_SLUGS, WEEKDAYS, buildMonth, monthStats, workDaysLabel } from "@/lib/calendar";
 
-export default function CalendarGrid({ year }: { year: number }) {
+// anchors={false}: сторінка сама ставить id місяців на свої заголовки.
+export default function CalendarGrid({ year, anchors = true }: { year: number; anchors?: boolean }) {
   return (
     <div className="cal-grid">
       {MONTH_NAMES.map((name, m) => {
         const ms = monthStats(m, year);
         return (
-          <div className="cal-month" id={`${MONTH_SLUGS[m]}-${year}`} key={m}>
+          <div className="cal-month" id={anchors ? `${MONTH_SLUGS[m]}-${year}` : undefined} key={m}>
             <h3>{name}</h3>
             <div className="cal-week">
               {WEEKDAYS.map((w) => (
